@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VEMU Library – Faculty Portal</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="dash-body">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-top">
+    <div class="sb-logo">
+      <div class="sb-emblem"><i class="fas fa-university"></i></div>
+      <div class="sb-brand"><span>VEMU</span><small>Library System</small></div>
+    </div>
+    <button class="sb-close" onclick="toggleSB()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="sb-role-badge fac-badge"><i class="fas fa-chalkboard-teacher"></i> Faculty</div>
+  <nav class="sb-nav">
+    <span class="nl">MY LIBRARY</span>
+    <a class="ni active" href="#" onclick="sec('dashboard',this)"><i class="fas fa-th-large"></i><span>My Dashboard</span></a>
+    <a class="ni" href="#" onclick="sec('myBooks',this)"><i class="fas fa-book-reader"></i><span>My Issued Books</span></a>
+    <a class="ni" href="#" onclick="sec('searchBook',this)"><i class="fas fa-search"></i><span>Search Catalog</span></a>
+    <span class="nl">REQUESTS</span>
+    <a class="ni" href="#" onclick="sec('reqBook',this)"><i class="fas fa-hand-point-right"></i><span>Request Book</span></a>
+    <a class="ni" href="#" onclick="sec('renewReq',this)"><i class="fas fa-sync"></i><span>Renew Request</span></a>
+    <a class="ni" href="#" onclick="sec('myFines',this)"><i class="fas fa-rupee-sign"></i><span>My Fines</span></a>
+    <span class="nl">ACCOUNT</span>
+    <a class="ni" href="#" onclick="sec('profile',this)"><i class="fas fa-user-circle"></i><span>My Profile</span></a>
+    <a class="ni logout-ni" href="index.html"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  </nav>
+</aside>
+
+<div class="main" id="main">
+  <header class="topbar">
+    <div class="tb-l">
+      <button onclick="toggleSB()" class="hmbg"><i class="fas fa-bars"></i></button>
+      <div class="tb-vemu"><span class="tv-name">VEMU Institute of Technology</span><span class="tv-sub">P.Kothakota – Faculty Library Portal</span></div>
+    </div>
+    <div class="tb-r">
+      <div class="clock-box"><div id="d1"></div><div id="t1" class="clk"></div></div>
+      <button class="tbi" onclick="toggleTheme()"><i class="fas fa-moon" id="thIcon"></i></button>
+      <div class="tb-user fac-color"><i class="fas fa-chalkboard-teacher"></i><span>Faculty</span></div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <section id="sec-dashboard" class="sec active">
+      <div class="page-hd"><h2><i class="fas fa-th-large"></i> Faculty Dashboard</h2><span>Dr. Ravi Kumar – CSE Department</span></div>
+      <div class="stats-g four">
+        <div class="sc blue"><div class="sc-ico"><i class="fas fa-book-reader"></i></div><div><div class="sc-n cnt" data-t="3">0</div><div class="sc-l">Books Issued</div></div><div class="sc-w"></div></div>
+        <div class="sc green"><div class="sc-ico"><i class="fas fa-check-circle"></i></div><div><div class="sc-n cnt" data-t="2">0</div><div class="sc-l">Due This Week</div></div><div class="sc-w"></div></div>
+        <div class="sc red"><div class="sc-ico"><i class="fas fa-exclamation-circle"></i></div><div><div class="sc-n cnt" data-t="0">0</div><div class="sc-l">Overdue</div></div><div class="sc-w"></div></div>
+        <div class="sc orange"><div class="sc-ico"><i class="fas fa-rupee-sign"></i></div><div><div class="sc-n">₹0</div><div class="sc-l">Fine Due</div></div><div class="sc-w"></div></div>
+      </div>
+      <div class="row2">
+        <div class="card w60">
+          <div class="ch"><h3><i class="fas fa-book-reader"></i> Currently Issued Books</h3></div>
+          <table class="tbl">
+            <thead><tr><th>Book ID</th><th>Title</th><th>Issue Date</th><th>Due Date</th><th>Days Left</th><th>Status</th></tr></thead>
+            <tbody id="facIssuedBooks"></tbody>
+          </table>
+        </div>
+        <div class="card w40">
+          <div class="ch"><h3><i class="fas fa-star"></i> Recommended Books</h3></div>
+          <div id="facRecommended"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY BOOKS -->
+    <section id="sec-myBooks" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-book-reader"></i> My Issued Books</h2></div>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr><th>Book ID</th><th>Title</th><th>Author</th><th>Issue Date</th><th>Due Date</th><th>Days Left</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="facAllBooks"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEARCH -->
+    <section id="sec-searchBook" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-search"></i> Search Book Catalog</h2></div>
+      <div class="card">
+        <div class="ch">
+          <div class="search-row">
+            <div class="iw"><i class="fas fa-search"></i><input type="text" id="fac-srchq" placeholder="Search by Title, Author, ISBN..." oninput="doFacSearch()"/></div>
+            <select class="fsel" id="fac-dept" onchange="doFacSearch()"><option value="">All Depts</option><option>CSE</option><option>ECE</option><option>IT</option><option>ME</option><option>EEE</option></select>
+          </div>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Book ID</th><th>Title</th><th>Author</th><th>Dept</th><th>Available</th><th>Action</th></tr></thead>
+          <tbody id="facSearchRes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- REQUEST BOOK -->
+    <section id="sec-reqBook" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-hand-point-right"></i> Request Book</h2></div>
+      <div class="form-card">
+        <form onsubmit="facRequestBook(event)">
+          <div class="fg2">
+            <div class="fg"><label>Book ID / Title</label><div class="iw"><i class="fas fa-book"></i><input type="text" id="freq-book" placeholder="Book ID or title" required/></div></div>
+            <div class="fg"><label>Purpose</label><div class="iw"><i class="fas fa-comment"></i><select id="freq-purpose"><option>Teaching Reference</option><option>Research</option><option>Personal Study</option></select></div></div>
+            <div class="fg"><label>Required Date</label><div class="iw"><i class="fas fa-calendar"></i><input type="date" id="freq-date" required/></div></div>
+            <div class="fg"><label>Duration</label><div class="iw"><i class="fas fa-clock"></i><select id="freq-dur"><option>14 Days</option><option>30 Days</option><option>60 Days</option><option>Semester</option></select></div></div>
+          </div>
+          <div class="fa2">
+            <button type="submit" class="btn-p"><i class="fas fa-paper-plane"></i> Submit Request</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- RENEW REQUEST -->
+    <section id="sec-renewReq" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-sync"></i> Renew Book Request</h2></div>
+      <div class="form-card">
+        <form onsubmit="facRenewBook(event)">
+          <div class="fg2">
+            <div class="fg"><label>Book ID</label><div class="iw"><i class="fas fa-hashtag"></i><input type="text" id="frew-bid" placeholder="Book ID" required/></div></div>
+            <div class="fg"><label>Current Due Date</label><div class="iw"><i class="fas fa-calendar-times"></i><input type="date" id="frew-due" required/></div></div>
+            <div class="fg"><label>Extend By</label><div class="iw"><i class="fas fa-plus"></i><select id="frew-days"><option value="14">14 Days</option><option value="30">30 Days</option></select></div></div>
+            <div class="fg"><label>Reason</label><div class="iw"><i class="fas fa-comment"></i><input type="text" id="frew-reason" placeholder="Reason for renewal"/></div></div>
+          </div>
+          <div class="fa2"><button type="submit" class="btn-p"><i class="fas fa-sync"></i> Request Renewal</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- MY FINES -->
+    <section id="sec-myFines" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-rupee-sign"></i> My Fines</h2></div>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr><th>Book</th><th>Due Date</th><th>Days Late</th><th>Fine</th><th>Status</th></tr></thead>
+          <tbody id="facFinesTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="sec-profile" class="sec">
+      <div class="profile-wrap">
+        <div class="profile-card">
+          <div class="pc-header fac-grad"><div class="pc-pattern"></div><div class="pc-av"><i class="fas fa-chalkboard-teacher"></i></div></div>
+          <div class="pc-body">
+            <h2>Dr. Ravi Kumar</h2>
+            <span class="role-chip fac-chip">Faculty – CSE</span>
+            <div class="pi-grid">
+              <div class="pi"><i class="fas fa-id-badge"></i><div><span>Employee ID</span><b>FAC-CSE-042</b></div></div>
+              <div class="pi"><i class="fas fa-envelope"></i><div><span>Email</span><b>ravi.kumar@vemu.ac.in</b></div></div>
+              <div class="pi"><i class="fas fa-phone"></i><div><span>Phone</span><b>+91 98765 43210</b></div></div>
+              <div class="pi"><i class="fas fa-building"></i><div><span>Department</span><b>Computer Science & Engineering</b></div></div>
+              <div class="pi"><i class="fas fa-book-limit"></i><div><span>Book Limit</span><b>5 Books</b></div></div>
+              <div class="pi"><i class="fas fa-calendar"></i><div><span>Loan Period</span><b>30 Days</b></div></div>
+            </div>
+            <button class="btn-p mt20"><i class="fas fa-edit"></i> Edit Profile</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+<script>initFaculty();</script>
+</body>
+</html>

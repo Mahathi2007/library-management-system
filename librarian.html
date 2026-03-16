@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VEMU Library – Librarian</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="dash-body">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-top">
+    <div class="sb-logo">
+      <div class="sb-emblem"><i class="fas fa-university"></i></div>
+      <div class="sb-brand"><span>VEMU</span><small>Library System</small></div>
+    </div>
+    <button class="sb-close" onclick="toggleSB()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="sb-role-badge lib-badge"><i class="fas fa-user-tie"></i> Librarian</div>
+  <nav class="sb-nav">
+    <span class="nl">OVERVIEW</span>
+    <a class="ni active" href="#" onclick="sec('dashboard',this)"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+    <span class="nl">BOOKS</span>
+    <a class="ni" href="#" onclick="sec('addBook',this)"><i class="fas fa-plus-circle"></i><span>Add Book</span></a>
+    <a class="ni" href="#" onclick="sec('updateBook',this)"><i class="fas fa-edit"></i><span>Update Book</span></a>
+    <a class="ni" href="#" onclick="sec('deleteBook',this)"><i class="fas fa-trash-alt"></i><span>Delete Book</span></a>
+    <a class="ni" href="#" onclick="sec('searchBook',this)"><i class="fas fa-search"></i><span>Search Book</span></a>
+    <span class="nl">CIRCULATION</span>
+    <a class="ni" href="#" onclick="sec('issueBook',this)"><i class="fas fa-hand-holding-heart"></i><span>Issue Book</span></a>
+    <a class="ni" href="#" onclick="sec('returnBook',this)"><i class="fas fa-undo-alt"></i><span>Return Book</span></a>
+    <a class="ni" href="#" onclick="sec('renewBook',this)"><i class="fas fa-sync"></i><span>Renew Book</span></a>
+    <span class="nl">MANAGEMENT</span>
+    <a class="ni" href="#" onclick="sec('fineManage',this)"><i class="fas fa-rupee-sign"></i><span>Fine Management</span></a>
+    <a class="ni" href="#" onclick="sec('overdueBooks',this)"><i class="fas fa-exclamation-triangle"></i><span>Overdue Books</span></a>
+    <a class="ni" href="#" onclick="sec('memberManage',this)"><i class="fas fa-users"></i><span>Members</span></a>
+    <a class="ni" href="#" onclick="sec('reports',this)"><i class="fas fa-chart-bar"></i><span>Reports</span></a>
+    <span class="nl">ACCOUNT</span>
+    <a class="ni" href="#" onclick="sec('profile',this)"><i class="fas fa-user-circle"></i><span>My Profile</span></a>
+    <a class="ni logout-ni" href="index.html"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  </nav>
+</aside>
+
+<div class="main" id="main">
+  <header class="topbar">
+    <div class="tb-l">
+      <button onclick="toggleSB()" class="hmbg"><i class="fas fa-bars"></i></button>
+      <div class="tb-vemu">
+        <span class="tv-name">VEMU Institute of Technology</span>
+        <span class="tv-sub">P.Kothakota Autonomous Library</span>
+      </div>
+    </div>
+    <div class="tb-r">
+      <div class="clock-box"><div id="d1"></div><div id="t1" class="clk"></div></div>
+      <button class="tbi" onclick="toggleTheme()"><i class="fas fa-moon" id="thIcon"></i></button>
+      <button class="tbi notif-btn" onclick="toggleNotif()"><i class="fas fa-bell"></i><span class="nbadge">3</span></button>
+      <div class="tb-user lib-color"><i class="fas fa-user-tie"></i><span>Librarian</span></div>
+    </div>
+    <div class="notif-drop" id="notifDrop">
+      <div class="nd-head"><span>Notifications</span><button onclick="toggleNotif()"><i class="fas fa-times"></i></button></div>
+      <div class="nd-body">
+        <div class="nd-item warn"><i class="fas fa-clock"></i><div><b>18 books overdue today</b><small>Just now</small></div></div>
+        <div class="nd-item info"><i class="fas fa-undo"></i><div><b>Book returned by Rahul – BK001</b><small>20 min ago</small></div></div>
+        <div class="nd-item success"><i class="fas fa-book"></i><div><b>New book: Python ML – added</b><small>1 hr ago</small></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <section id="sec-dashboard" class="sec active">
+      <div class="page-hd"><h2><i class="fas fa-th-large"></i> Librarian Dashboard</h2><span>VEMU Library – P.Kothakota</span></div>
+      <div class="stats-g">
+        <div class="sc blue"><div class="sc-ico"><i class="fas fa-book"></i></div><div><div class="sc-n cnt" data-t="10240">0</div><div class="sc-l">Total Books</div></div><div class="sc-w"></div></div>
+        <div class="sc orange"><div class="sc-ico"><i class="fas fa-hand-holding-heart"></i></div><div><div class="sc-n cnt" data-t="342">0</div><div class="sc-l">Issued Books</div></div><div class="sc-w"></div></div>
+        <div class="sc green"><div class="sc-ico"><i class="fas fa-check-circle"></i></div><div><div class="sc-n cnt" data-t="9898">0</div><div class="sc-l">Available</div></div><div class="sc-w"></div></div>
+        <div class="sc red"><div class="sc-ico"><i class="fas fa-clock"></i></div><div><div class="sc-n cnt" data-t="18">0</div><div class="sc-l">Overdue</div></div><div class="sc-w"></div></div>
+        <div class="sc purple"><div class="sc-ico"><i class="fas fa-undo-alt"></i></div><div><div class="sc-n cnt" data-t="89">0</div><div class="sc-l">Returned Today</div></div><div class="sc-w"></div></div>
+        <div class="sc teal"><div class="sc-ico"><i class="fas fa-rupee-sign"></i></div><div><div class="sc-n" id="libFine">₹0</div><div class="sc-l">Pending Fines</div></div><div class="sc-w"></div></div>
+        <div class="sc gold"><div class="sc-ico"><i class="fas fa-users"></i></div><div><div class="sc-n cnt" data-t="1964">0</div><div class="sc-l">Members</div></div><div class="sc-w"></div></div>
+        <div class="sc pink"><div class="sc-ico"><i class="fas fa-layer-group"></i></div><div><div class="sc-n cnt" data-t="24">0</div><div class="sc-l">Categories</div></div><div class="sc-w"></div></div>
+      </div>
+      <div class="row2">
+        <div class="card w60">
+          <div class="ch"><h3><i class="fas fa-fire"></i> Most Borrowed Books</h3></div>
+          <div id="topBooks"></div>
+        </div>
+        <div class="card w40">
+          <div class="ch"><h3><i class="fas fa-history"></i> Today's Activity</h3></div>
+          <div id="todayActivity" class="act-list"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="card w50">
+          <div class="ch"><h3><i class="fas fa-exclamation-triangle"></i> Overdue Alerts</h3></div>
+          <table class="tbl overdue-tbl">
+            <thead><tr><th>Member</th><th>Book</th><th>Due</th><th>Days Late</th><th>Fine</th></tr></thead>
+            <tbody id="overdueAlert"></tbody>
+          </table>
+        </div>
+        <div class="card w50">
+          <div class="ch"><h3><i class="fas fa-layer-group"></i> Books by Category</h3></div>
+          <div id="catBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADD BOOK -->
+    <section id="sec-addBook" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-plus-circle"></i> Add New Book</h2></div>
+      <div class="form-card">
+        <form onsubmit="addBook(event)">
+          <div class="fg2">
+            <div class="fg"><label>Book ID</label><div class="iw"><i class="fas fa-hashtag"></i><input type="text" id="ab-id" placeholder="e.g. VEMU-CSE-001" required/></div></div>
+            <div class="fg"><label>Title</label><div class="iw"><i class="fas fa-book"></i><input type="text" id="ab-title" placeholder="Book title" required/></div></div>
+            <div class="fg"><label>Author</label><div class="iw"><i class="fas fa-user-edit"></i><input type="text" id="ab-auth" placeholder="Author name" required/></div></div>
+            <div class="fg"><label>Publisher</label><div class="iw"><i class="fas fa-building"></i><input type="text" id="ab-pub" placeholder="Publisher"/></div></div>
+            <div class="fg"><label>ISBN</label><div class="iw"><i class="fas fa-barcode"></i><input type="text" id="ab-isbn" placeholder="ISBN number"/></div></div>
+            <div class="fg"><label>Department</label><div class="iw"><i class="fas fa-building"></i><select id="ab-dept" required><option value="">Select</option><option>CSE</option><option>ECE</option><option>EEE</option><option>ME</option><option>CE</option><option>IT</option><option>MBA</option><option>MCA</option></select></div></div>
+            <div class="fg"><label>Category</label><div class="iw"><i class="fas fa-layer-group"></i><select id="ab-cat"><option>Programming</option><option>Networks</option><option>Databases</option><option>AI/ML</option><option>Mathematics</option><option>Physics</option><option>Reference</option></select></div></div>
+            <div class="fg"><label>Edition</label><div class="iw"><i class="fas fa-code-branch"></i><input type="text" id="ab-ed" placeholder="e.g. 5th Edition"/></div></div>
+            <div class="fg"><label>Year</label><div class="iw"><i class="fas fa-calendar"></i><input type="number" id="ab-yr" placeholder="Publication year"/></div></div>
+            <div class="fg"><label>Quantity</label><div class="iw"><i class="fas fa-cubes"></i><input type="number" id="ab-qty" placeholder="Number of copies" min="1" required/></div></div>
+            <div class="fg"><label>Shelf / Rack</label><div class="iw"><i class="fas fa-map-marker-alt"></i><input type="text" id="ab-shelf" placeholder="e.g. CSE-A-03"/></div></div>
+            <div class="fg"><label>Price (₹)</label><div class="iw"><i class="fas fa-rupee-sign"></i><input type="number" id="ab-price" placeholder="Book price"/></div></div>
+          </div>
+          <div class="fa2">
+            <button type="reset" class="btn-o">Reset</button>
+            <button type="submit" class="btn-p"><i class="fas fa-plus"></i> Add Book</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- UPDATE BOOK -->
+    <section id="sec-updateBook" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-edit"></i> Update Book</h2></div>
+      <div class="form-card">
+        <div class="search-row mb20">
+          <div class="iw"><i class="fas fa-search"></i><input type="text" id="ub-srch" placeholder="Enter Book ID or Title to search..."/></div>
+          <button class="btn-p" onclick="searchBookEdit()"><i class="fas fa-search"></i> Find</button>
+        </div>
+        <div id="ubForm" style="display:none">
+          <div class="fg2">
+            <div class="fg"><label>Title</label><div class="iw"><i class="fas fa-book"></i><input type="text" id="ub-t" value="Java Programming – Complete Reference"/></div></div>
+            <div class="fg"><label>Author</label><div class="iw"><i class="fas fa-user-edit"></i><input type="text" id="ub-a" value="James Gosling"/></div></div>
+            <div class="fg"><label>Department</label><div class="iw"><i class="fas fa-building"></i><select id="ub-d"><option selected>CSE</option><option>ECE</option><option>IT</option></select></div></div>
+            <div class="fg"><label>Quantity</label><div class="iw"><i class="fas fa-cubes"></i><input type="number" id="ub-q" value="5"/></div></div>
+            <div class="fg"><label>Shelf</label><div class="iw"><i class="fas fa-map-marker-alt"></i><input type="text" id="ub-s" value="CSE-A-01"/></div></div>
+            <div class="fg"><label>Edition</label><div class="iw"><i class="fas fa-code-branch"></i><input type="text" id="ub-e" value="5th Edition"/></div></div>
+          </div>
+          <div class="fa2">
+            <button class="btn-p" onclick="saveBookUpdate()"><i class="fas fa-save"></i> Update Book</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DELETE BOOK -->
+    <section id="sec-deleteBook" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-trash-alt"></i> Delete Book</h2></div>
+      <div class="form-card">
+        <div class="search-row mb20">
+          <div class="iw"><i class="fas fa-search"></i><input type="text" id="db-srch" placeholder="Enter Book ID to search..."/></div>
+          <button class="btn-danger" onclick="searchBookDel()"><i class="fas fa-search"></i> Search</button>
+        </div>
+        <div id="dbCard" class="bk-det-card" style="display:none">
+          <div class="bdc-cover"><i class="fas fa-book-open"></i></div>
+          <div class="bdc-info">
+            <h3>Java Programming – Complete Reference</h3>
+            <p><b>Author:</b> James Gosling &nbsp;|&nbsp; <b>Dept:</b> CSE</p>
+            <p><b>Shelf:</b> CSE-A-01 &nbsp;|&nbsp; <b>Copies:</b> 5 &nbsp;|&nbsp; <b>Available:</b> 3</p>
+          </div>
+          <button class="btn-danger" onclick="openDelModal()"><i class="fas fa-trash"></i> Delete</button>
+        </div>
+      </div>
+      <div class="modal" id="delModal">
+        <div class="modal-box sm">
+          <div class="mb-icon warn"><i class="fas fa-exclamation-triangle"></i></div>
+          <h3>Confirm Delete</h3>
+          <p>Permanently delete this book? This cannot be undone.</p>
+          <div class="fa2"><button class="btn-o" onclick="closeModal('delModal')">Cancel</button><button class="btn-danger" onclick="execDel()"><i class="fas fa-trash"></i> Delete</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEARCH BOOK -->
+    <section id="sec-searchBook" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-search"></i> Search Books</h2></div>
+      <div class="card">
+        <div class="ch">
+          <div class="search-row">
+            <div class="iw"><i class="fas fa-search"></i><input type="text" id="sb-q" placeholder="Search by Title, Author, ISBN..." oninput="doBookSearch()"/></div>
+            <select class="fsel" id="sb-dept" onchange="doBookSearch()"><option value="">All Depts</option><option>CSE</option><option>ECE</option><option>EEE</option><option>ME</option><option>CE</option><option>IT</option><option>MBA</option></select>
+            <select class="fsel" id="sb-cat" onchange="doBookSearch()"><option value="">All Categories</option><option>Programming</option><option>Networks</option><option>Databases</option><option>AI/ML</option></select>
+            <select class="fsel" id="sb-av" onchange="doBookSearch()"><option value="">All Status</option><option value="available">Available</option><option value="issued">Issued</option></select>
+          </div>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Book ID</th><th>Title</th><th>Author</th><th>Dept</th><th>Category</th><th>Copies</th><th>Available</th><th>Status</th></tr></thead>
+          <tbody id="sbResults"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ISSUE BOOK -->
+    <section id="sec-issueBook" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-hand-holding-heart"></i> Issue Book</h2></div>
+      <div class="form-card">
+        <form onsubmit="issueBook(event)">
+          <div class="fg2">
+            <div class="fg"><label>Member ID</label><div class="iw"><i class="fas fa-id-card"></i><input type="text" id="ib-mid" placeholder="Student/Faculty ID" required/></div></div>
+            <div class="fg"><label>Member Name</label><div class="iw"><i class="fas fa-user"></i><input type="text" id="ib-mname" placeholder="Full name" required/></div></div>
+            <div class="fg"><label>Role</label><div class="iw"><i class="fas fa-id-badge"></i><select id="ib-role"><option>Student</option><option>Faculty</option></select></div></div>
+            <div class="fg"><label>Department</label><div class="iw"><i class="fas fa-building"></i><select id="ib-dept"><option>CSE</option><option>ECE</option><option>IT</option><option>ME</option><option>EEE</option><option>MBA</option></select></div></div>
+            <div class="fg"><label>Book ID</label><div class="iw"><i class="fas fa-hashtag"></i><input type="text" id="ib-bid" placeholder="Book ID" required/></div></div>
+            <div class="fg"><label>Book Title</label><div class="iw"><i class="fas fa-book"></i><input type="text" id="ib-btitle" placeholder="Book title" required/></div></div>
+            <div class="fg"><label>Issue Date</label><div class="iw"><i class="fas fa-calendar-check"></i><input type="date" id="ib-idate" required/></div></div>
+            <div class="fg"><label>Due Date</label><div class="iw"><i class="fas fa-calendar-times"></i><input type="date" id="ib-ddate" required/></div></div>
+          </div>
+          <div class="fa2">
+            <button type="reset" class="btn-o">Reset</button>
+            <button type="submit" class="btn-p"><i class="fas fa-hand-holding-heart"></i> Issue Book</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- RETURN BOOK -->
+    <section id="sec-returnBook" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-undo-alt"></i> Return Book</h2></div>
+      <div class="form-card">
+        <form onsubmit="returnBook(event)">
+          <div class="fg2">
+            <div class="fg"><label>Member ID</label><div class="iw"><i class="fas fa-id-card"></i><input type="text" id="rb-mid" placeholder="Member ID" required/></div></div>
+            <div class="fg"><label>Book ID</label><div class="iw"><i class="fas fa-hashtag"></i><input type="text" id="rb-bid" placeholder="Book ID" required/></div></div>
+            <div class="fg"><label>Issue Date</label><div class="iw"><i class="fas fa-calendar-check"></i><input type="date" id="rb-idate" required/></div></div>
+            <div class="fg"><label>Due Date</label><div class="iw"><i class="fas fa-calendar-times"></i><input type="date" id="rb-ddate" required/></div></div>
+            <div class="fg"><label>Return Date</label><div class="iw"><i class="fas fa-calendar"></i><input type="date" id="rb-rdate" required/></div></div>
+            <div class="fg" style="align-self:end">
+              <button type="button" class="btn-o full-w" onclick="calcFine()"><i class="fas fa-calculator"></i> Calculate Fine</button>
+            </div>
+          </div>
+          <div id="fineBox" class="fine-result" style="display:none">
+            <div class="fi-inner"><i class="fas fa-rupee-sign"></i><div><span id="fineMsg"></span><b id="fineAmt"></b></div></div>
+          </div>
+          <div class="fa2">
+            <button type="reset" class="btn-o">Reset</button>
+            <button type="submit" class="btn-p"><i class="fas fa-undo"></i> Process Return</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- RENEW BOOK -->
+    <section id="sec-renewBook" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-sync"></i> Renew Book</h2></div>
+      <div class="form-card">
+        <form onsubmit="renewBook(event)">
+          <div class="fg2">
+            <div class="fg"><label>Member ID</label><div class="iw"><i class="fas fa-id-card"></i><input type="text" id="rew-mid" placeholder="Member ID" required/></div></div>
+            <div class="fg"><label>Book ID</label><div class="iw"><i class="fas fa-hashtag"></i><input type="text" id="rew-bid" placeholder="Book ID" required/></div></div>
+            <div class="fg"><label>Current Due Date</label><div class="iw"><i class="fas fa-calendar-times"></i><input type="date" id="rew-old" required/></div></div>
+            <div class="fg"><label>Extended Days</label><div class="iw"><i class="fas fa-plus"></i><select id="rew-days"><option value="7">7 Days</option><option value="14" selected>14 Days</option><option value="30">30 Days</option></select></div></div>
+          </div>
+          <div class="fa2">
+            <button type="submit" class="btn-p"><i class="fas fa-sync"></i> Renew Book</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- FINE MANAGEMENT -->
+    <section id="sec-fineManage" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-rupee-sign"></i> Fine Management</h2></div>
+      <div class="card">
+        <div class="ch"><h3>Pending Fines</h3></div>
+        <table class="tbl">
+          <thead><tr><th>Member</th><th>ID</th><th>Book</th><th>Due Date</th><th>Days Late</th><th>Fine</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="fineTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- OVERDUE BOOKS -->
+    <section id="sec-overdueBooks" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-exclamation-triangle"></i> Overdue Books</h2></div>
+      <div class="warn-banner"><i class="fas fa-bell"></i><span id="overdueCount">18 books overdue.</span> Total pending fine: <b id="overdueTotal">₹0</b></div>
+      <div class="card">
+        <table class="tbl overdue-tbl">
+          <thead><tr><th>Member</th><th>Role</th><th>Department</th><th>Book</th><th>Issue Date</th><th>Due Date</th><th>Days Late</th><th>Fine</th></tr></thead>
+          <tbody id="overdueTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MEMBER MANAGEMENT -->
+    <section id="sec-memberManage" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-users"></i> Library Members</h2></div>
+      <div class="card">
+        <div class="ch">
+          <div class="search-row">
+            <div class="iw"><i class="fas fa-search"></i><input type="text" placeholder="Search members..." id="memSearch" oninput="filterMembers()"/></div>
+            <select class="fsel" id="memRoleF" onchange="filterMembers()"><option value="">All Roles</option><option>Student</option><option>Faculty</option></select>
+          </div>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Department</th><th>Books Issued</th><th>Pending Fine</th><th>Status</th></tr></thead>
+          <tbody id="membersTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="sec-reports" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-chart-bar"></i> Reports</h2></div>
+      <div class="report-grid">
+        <div class="rep-card blue"><i class="fas fa-hand-holding-heart"></i><h3>Issue Report</h3><p>All issued books this month</p><button class="btn-o" onclick="dlReport('issues')"><i class="fas fa-download"></i> Download</button></div>
+        <div class="rep-card green"><i class="fas fa-undo"></i><h3>Return Report</h3><p>Books returned this month</p><button class="btn-o" onclick="dlReport('returns')"><i class="fas fa-download"></i> Download</button></div>
+        <div class="rep-card red"><i class="fas fa-exclamation-triangle"></i><h3>Overdue Report</h3><p>Currently overdue books</p><button class="btn-o" onclick="dlReport('overdue')"><i class="fas fa-download"></i> Download</button></div>
+        <div class="rep-card purple"><i class="fas fa-rupee-sign"></i><h3>Fine Report</h3><p>Fine collection summary</p><button class="btn-o" onclick="dlReport('fines')"><i class="fas fa-download"></i> Download</button></div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="sec-profile" class="sec">
+      <div class="profile-wrap">
+        <div class="profile-card">
+          <div class="pc-header lib-grad">
+            <div class="pc-pattern"></div>
+            <div class="pc-av"><i class="fas fa-user-tie"></i></div>
+          </div>
+          <div class="pc-body">
+            <h2>Mrs. Padma Lakshmi</h2>
+            <span class="role-chip lib-chip">Head Librarian</span>
+            <div class="pi-grid">
+              <div class="pi"><i class="fas fa-id-badge"></i><div><span>Employee ID</span><b>LIB-001</b></div></div>
+              <div class="pi"><i class="fas fa-envelope"></i><div><span>Email</span><b>librarian@vemu.ac.in</b></div></div>
+              <div class="pi"><i class="fas fa-phone"></i><div><span>Phone</span><b>+91 94400 12345</b></div></div>
+              <div class="pi"><i class="fas fa-building"></i><div><span>Department</span><b>Central Library, VEMU</b></div></div>
+              <div class="pi"><i class="fas fa-calendar"></i><div><span>Joined</span><b>12 June 2015</b></div></div>
+              <div class="pi"><i class="fas fa-user-shield"></i><div><span>Role</span><b>Librarian (Admin)</b></div></div>
+            </div>
+            <button class="btn-p mt20"><i class="fas fa-edit"></i> Edit Profile</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+<script>initLibrarian();</script>
+</body>
+</html>

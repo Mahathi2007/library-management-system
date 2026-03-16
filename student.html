@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VEMU Library – Student Portal</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="dash-body">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-top">
+    <div class="sb-logo">
+      <div class="sb-emblem"><i class="fas fa-university"></i></div>
+      <div class="sb-brand"><span>VEMU</span><small>Library System</small></div>
+    </div>
+    <button class="sb-close" onclick="toggleSB()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="sb-role-badge stu-badge"><i class="fas fa-user-graduate"></i> Student</div>
+  <nav class="sb-nav">
+    <span class="nl">MY LIBRARY</span>
+    <a class="ni active" href="#" onclick="sec('dashboard',this)"><i class="fas fa-th-large"></i><span>My Dashboard</span></a>
+    <a class="ni" href="#" onclick="sec('myBooks',this)"><i class="fas fa-book-reader"></i><span>My Books</span></a>
+    <a class="ni" href="#" onclick="sec('searchBook',this)"><i class="fas fa-search"></i><span>Search Books</span></a>
+    <span class="nl">REQUESTS</span>
+    <a class="ni" href="#" onclick="sec('reqBook',this)"><i class="fas fa-hand-point-right"></i><span>Request Book</span></a>
+    <a class="ni" href="#" onclick="sec('renewReq',this)"><i class="fas fa-sync"></i><span>Renew Book</span></a>
+    <a class="ni" href="#" onclick="sec('myFines',this)"><i class="fas fa-rupee-sign"></i><span>My Fines</span></a>
+    <a class="ni" href="#" onclick="sec('history',this)"><i class="fas fa-history"></i><span>Borrow History</span></a>
+    <span class="nl">ACCOUNT</span>
+    <a class="ni" href="#" onclick="sec('profile',this)"><i class="fas fa-user-circle"></i><span>My Profile</span></a>
+    <a class="ni logout-ni" href="index.html"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  </nav>
+</aside>
+
+<div class="main" id="main">
+  <header class="topbar">
+    <div class="tb-l">
+      <button onclick="toggleSB()" class="hmbg"><i class="fas fa-bars"></i></button>
+      <div class="tb-vemu"><span class="tv-name">VEMU Institute of Technology</span><span class="tv-sub">P.Kothakota – Student Library Portal</span></div>
+    </div>
+    <div class="tb-r">
+      <div class="clock-box"><div id="d1"></div><div id="t1" class="clk"></div></div>
+      <button class="tbi" onclick="toggleTheme()"><i class="fas fa-moon" id="thIcon"></i></button>
+      <div class="tb-user stu-color"><i class="fas fa-user-graduate"></i><span>Student</span></div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <section id="sec-dashboard" class="sec active">
+      <div class="page-hd"><h2><i class="fas fa-th-large"></i> My Library Dashboard</h2><span>Welcome, A.Venkata Suresh – III Year CSE</span></div>
+      <div class="stats-g four">
+        <div class="sc blue"><div class="sc-ico"><i class="fas fa-book-reader"></i></div><div><div class="sc-n cnt" data-t="2">0</div><div class="sc-l">Books Issued</div></div><div class="sc-w"></div></div>
+        <div class="sc green"><div class="sc-ico"><i class="fas fa-check"></i></div><div><div class="sc-n cnt" data-t="1">0</div><div class="sc-l">Due This Week</div></div><div class="sc-w"></div></div>
+        <div class="sc red"><div class="sc-ico"><i class="fas fa-exclamation"></i></div><div><div class="sc-n cnt" data-t="0">0</div><div class="sc-l">Overdue</div></div><div class="sc-w"></div></div>
+        <div class="sc orange"><div class="sc-ico"><i class="fas fa-rupee-sign"></i></div><div><div class="sc-n">₹0</div><div class="sc-l">Fine Due</div></div><div class="sc-w"></div></div>
+      </div>
+
+      <div class="lib-card-hero">
+        <div class="lch-left">
+          <div class="id-card-mini">
+            <div class="idcm-top"><i class="fas fa-university"></i> VEMU Library Card</div>
+            <div class="idcm-av"><i class="fas fa-user-graduate"></i></div>
+            <div class="idcm-name">A. Venkata Suresh</div>
+            <div class="idcm-id">Roll: 22A81A0501</div>
+            <div class="idcm-dept">III Year CSE</div>
+            <div class="idcm-bar">|||||||||||||||||||||||</div>
+          </div>
+        </div>
+        <div class="lch-right">
+          <h3>Your Library Privileges</h3>
+          <div class="priv-list">
+            <div class="priv"><i class="fas fa-check-circle"></i><span><b>3 Books</b> at a time</span></div>
+            <div class="priv"><i class="fas fa-check-circle"></i><span><b>14 Days</b> loan period</span></div>
+            <div class="priv"><i class="fas fa-check-circle"></i><span><b>1 Renewal</b> allowed</span></div>
+            <div class="priv"><i class="fas fa-exclamation-circle warn"></i><span>Fine: <b>₹2 per day</b> after due</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="card w60">
+          <div class="ch"><h3><i class="fas fa-book-reader"></i> Currently Issued Books</h3></div>
+          <table class="tbl">
+            <thead><tr><th>Title</th><th>Issue Date</th><th>Due Date</th><th>Days Left</th><th>Status</th></tr></thead>
+            <tbody id="stuIssuedBooks"></tbody>
+          </table>
+        </div>
+        <div class="card w40">
+          <div class="ch"><h3><i class="fas fa-lightbulb"></i> Recommended For You</h3></div>
+          <div id="stuRecommended"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY BOOKS -->
+    <section id="sec-myBooks" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-book-reader"></i> My Issued Books</h2></div>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr><th>Book ID</th><th>Title</th><th>Author</th><th>Issue Date</th><th>Due Date</th><th>Days Left</th><th>Status</th></tr></thead>
+          <tbody id="stuAllBooks"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEARCH BOOK -->
+    <section id="sec-searchBook" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-search"></i> Search Book Catalog</h2></div>
+      <div class="card">
+        <div class="ch">
+          <div class="search-row">
+            <div class="iw"><i class="fas fa-search"></i><input type="text" id="stu-srchq" placeholder="Search by Title, Author..." oninput="doStuSearch()"/></div>
+            <select class="fsel" id="stu-dept" onchange="doStuSearch()"><option value="">All Depts</option><option>CSE</option><option>ECE</option><option>IT</option><option>ME</option><option>EEE</option></select>
+            <select class="fsel" id="stu-av" onchange="doStuSearch()"><option value="">All Status</option><option value="available">Available</option></select>
+          </div>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Book ID</th><th>Title</th><th>Author</th><th>Dept</th><th>Available</th><th>Action</th></tr></thead>
+          <tbody id="stuSearchRes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- REQUEST BOOK -->
+    <section id="sec-reqBook" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-hand-point-right"></i> Request a Book</h2></div>
+      <div class="form-card">
+        <form onsubmit="stuRequestBook(event)">
+          <div class="fg2">
+            <div class="fg"><label>Book ID / Title</label><div class="iw"><i class="fas fa-book"></i><input type="text" id="sreq-book" placeholder="Enter book ID or title" required/></div></div>
+            <div class="fg"><label>Purpose</label><div class="iw"><i class="fas fa-comment"></i><select id="sreq-purpose"><option>Exam Preparation</option><option>Project</option><option>Personal Study</option><option>Assignment</option></select></div></div>
+            <div class="fg"><label>Required Date</label><div class="iw"><i class="fas fa-calendar"></i><input type="date" id="sreq-date" required/></div></div>
+            <div class="fg"><label>Remarks</label><div class="iw"><i class="fas fa-sticky-note"></i><input type="text" id="sreq-note" placeholder="Any special note..."/></div></div>
+          </div>
+          <div class="fa2"><button type="submit" class="btn-p"><i class="fas fa-paper-plane"></i> Submit Request</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- RENEW BOOK -->
+    <section id="sec-renewReq" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-sync"></i> Request Book Renewal</h2></div>
+      <div class="form-card">
+        <form onsubmit="stuRenewBook(event)">
+          <div class="fg2">
+            <div class="fg"><label>Book ID</label><div class="iw"><i class="fas fa-hashtag"></i><input type="text" id="srew-bid" placeholder="Book ID" required/></div></div>
+            <div class="fg"><label>Current Due Date</label><div class="iw"><i class="fas fa-calendar-times"></i><input type="date" id="srew-due" required/></div></div>
+            <div class="fg"><label>Reason</label><div class="iw"><i class="fas fa-comment"></i><input type="text" id="srew-reason" placeholder="Reason for renewal" required/></div></div>
+          </div>
+          <div class="fa2"><button type="submit" class="btn-p"><i class="fas fa-sync"></i> Request Renewal</button></div>
+        </form>
+        <div class="info-box"><i class="fas fa-info-circle"></i> Note: Renewal is subject to librarian approval. Maximum 1 renewal per book.</div>
+      </div>
+    </section>
+
+    <!-- MY FINES -->
+    <section id="sec-myFines" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-rupee-sign"></i> My Fines</h2></div>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr><th>Book</th><th>Due Date</th><th>Days Late</th><th>Fine</th><th>Status</th></tr></thead>
+          <tbody id="stuFinesTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- BORROW HISTORY -->
+    <section id="sec-history" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-history"></i> Borrowing History</h2></div>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr><th>#</th><th>Title</th><th>Author</th><th>Issue Date</th><th>Return Date</th><th>Fine Paid</th><th>Status</th></tr></thead>
+          <tbody id="stuHistory"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="sec-profile" class="sec">
+      <div class="profile-wrap">
+        <div class="profile-card">
+          <div class="pc-header stu-grad"><div class="pc-pattern"></div><div class="pc-av"><i class="fas fa-user-graduate"></i></div></div>
+          <div class="pc-body">
+            <h2>A. Venkata Suresh</h2>
+            <span class="role-chip stu-chip">Student – III Year CSE</span>
+            <div class="pi-grid">
+              <div class="pi"><i class="fas fa-id-card"></i><div><span>Roll Number</span><b>22A81A0501</b></div></div>
+              <div class="pi"><i class="fas fa-envelope"></i><div><span>Email</span><b>22a81a0501@vemu.ac.in</b></div></div>
+              <div class="pi"><i class="fas fa-phone"></i><div><span>Phone</span><b>+91 91234 56789</b></div></div>
+              <div class="pi"><i class="fas fa-building"></i><div><span>Department</span><b>CSE – B.Tech III Year</b></div></div>
+              <div class="pi"><i class="fas fa-book"></i><div><span>Books Allowed</span><b>3 Books</b></div></div>
+              <div class="pi"><i class="fas fa-clock"></i><div><span>Loan Period</span><b>14 Days</b></div></div>
+            </div>
+            <button class="btn-p mt20"><i class="fas fa-edit"></i> Edit Profile</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+<script>initStudent();</script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VEMU Library – Admin</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body class="dash-body">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-top">
+    <div class="sb-logo">
+      <div class="sb-emblem"><i class="fas fa-university"></i></div>
+      <div class="sb-brand"><span>VEMU</span><small>Library System</small></div>
+    </div>
+    <button class="sb-close" onclick="toggleSB()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="sb-role-badge admin-badge"><i class="fas fa-user-shield"></i> Administrator</div>
+  <nav class="sb-nav">
+    <span class="nl">OVERVIEW</span>
+    <a class="ni active" href="#" onclick="sec('dashboard',this)"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+    <span class="nl">USER MANAGEMENT</span>
+    <a class="ni" href="#" onclick="sec('manageUsers',this)"><i class="fas fa-users-cog"></i><span>Manage Users</span></a>
+    <a class="ni" href="#" onclick="sec('addUser',this)"><i class="fas fa-user-plus"></i><span>Add User</span></a>
+    <a class="ni" href="#" onclick="sec('assignRoles',this)"><i class="fas fa-id-badge"></i><span>Assign Roles</span></a>
+    <span class="nl">LIBRARY</span>
+    <a class="ni" href="#" onclick="sec('allRecords',this)"><i class="fas fa-database"></i><span>All Records</span></a>
+    <a class="ni" href="#" onclick="sec('allBooks',this)"><i class="fas fa-book"></i><span>Books</span></a>
+    <a class="ni" href="#" onclick="sec('transactions',this)"><i class="fas fa-exchange-alt"></i><span>Transactions</span></a>
+    <span class="nl">REPORTS</span>
+    <a class="ni" href="#" onclick="sec('reports',this)"><i class="fas fa-chart-bar"></i><span>Reports</span></a>
+    <a class="ni" href="#" onclick="sec('backup',this)"><i class="fas fa-database"></i><span>Backup & Restore</span></a>
+    <a class="ni" href="index.html" class="logout-ni"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  </nav>
+</aside>
+
+<div class="main" id="main">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="tb-l">
+      <button onclick="toggleSB()" class="hmbg"><i class="fas fa-bars"></i></button>
+      <div class="tb-vemu">
+        <span class="tv-name">VEMU Institute of Technology</span>
+        <span class="tv-sub">P.Kothakota Autonomous Library</span>
+      </div>
+    </div>
+    <div class="tb-r">
+      <div class="clock-box"><div id="d1"></div><div id="t1" class="clk"></div></div>
+      <button class="tbi" onclick="toggleTheme()"><i class="fas fa-moon" id="thIcon"></i></button>
+      <button class="tbi notif-btn" onclick="toggleNotif()"><i class="fas fa-bell"></i><span class="nbadge">4</span></button>
+      <div class="tb-user"><i class="fas fa-user-shield"></i><span>Admin</span></div>
+    </div>
+    <div class="notif-drop" id="notifDrop">
+      <div class="nd-head"><span>Notifications</span><button onclick="toggleNotif()"><i class="fas fa-times"></i></button></div>
+      <div class="nd-body">
+        <div class="nd-item warn"><i class="fas fa-exclamation-triangle"></i><div><b>5 books overdue</b><small>Just now</small></div></div>
+        <div class="nd-item info"><i class="fas fa-user-plus"></i><div><b>New student registered: A2024001</b><small>10 min ago</small></div></div>
+        <div class="nd-item success"><i class="fas fa-book"></i><div><b>50 new books added</b><small>1 hr ago</small></div></div>
+        <div class="nd-item info"><i class="fas fa-chart-bar"></i><div><b>Monthly report ready</b><small>Today</small></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <section id="sec-dashboard" class="sec active">
+      <div class="page-hd"><h2><i class="fas fa-th-large"></i> Admin Dashboard</h2><span>Welcome, Administrator – VEMU Library System</span></div>
+      <div class="stats-g">
+        <div class="sc blue"><div class="sc-ico"><i class="fas fa-book"></i></div><div><div class="sc-n cnt" data-t="10240">0</div><div class="sc-l">Total Books</div></div><div class="sc-w"></div></div>
+        <div class="sc green"><div class="sc-ico"><i class="fas fa-users"></i></div><div><div class="sc-n cnt" data-t="2184">0</div><div class="sc-l">Total Members</div></div><div class="sc-w"></div></div>
+        <div class="sc orange"><div class="sc-ico"><i class="fas fa-hand-holding-heart"></i></div><div><div class="sc-n cnt" data-t="342">0</div><div class="sc-l">Issued Books</div></div><div class="sc-w"></div></div>
+        <div class="sc red"><div class="sc-ico"><i class="fas fa-clock"></i></div><div><div class="sc-n cnt" data-t="18">0</div><div class="sc-l">Overdue</div></div><div class="sc-w"></div></div>
+        <div class="sc purple"><div class="sc-ico"><i class="fas fa-user-graduate"></i></div><div><div class="sc-n cnt" data-t="1840">0</div><div class="sc-l">Students</div></div><div class="sc-w"></div></div>
+        <div class="sc teal"><div class="sc-ico"><i class="fas fa-chalkboard-teacher"></i></div><div><div class="sc-n cnt" data-t="124">0</div><div class="sc-l">Faculty</div></div><div class="sc-w"></div></div>
+        <div class="sc gold"><div class="sc-ico"><i class="fas fa-user-tie"></i></div><div><div class="sc-n cnt" data-t="6">0</div><div class="sc-l">Librarians</div></div><div class="sc-w"></div></div>
+        <div class="sc pink"><div class="sc-ico"><i class="fas fa-rupee-sign"></i></div><div><div class="sc-n" id="totalFine">₹0</div><div class="sc-l">Pending Fines</div></div><div class="sc-w"></div></div>
+      </div>
+
+      <div class="row2">
+        <div class="card w60">
+          <div class="ch"><h3><i class="fas fa-layer-group"></i> Books by Department</h3></div>
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Department</th><th>Books</th><th>Issued</th><th>Available</th></tr></thead>
+            <tbody id="deptTable"></tbody>
+          </table>
+        </div>
+        <div class="card w40">
+          <div class="ch"><h3><i class="fas fa-history"></i> Recent Activity</h3></div>
+          <div id="recentActivity" class="act-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANAGE USERS -->
+    <section id="sec-manageUsers" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-users-cog"></i> Manage Users</h2></div>
+      <div class="card">
+        <div class="ch">
+          <div class="search-row">
+            <div class="iw"><i class="fas fa-search"></i><input type="text" placeholder="Search users..." id="userSearch" oninput="filterUsers()"/></div>
+            <select class="fsel" id="roleFilter" onchange="filterUsers()">
+              <option value="">All Roles</option>
+              <option>Admin</option><option>Librarian</option><option>Faculty</option><option>Student</option>
+            </select>
+            <button class="btn-p" onclick="sec('addUser',null)"><i class="fas fa-user-plus"></i> Add User</button>
+          </div>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>ID</th><th>Name</th><th>Username</th><th>Role</th><th>Department</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="usersTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ADD USER -->
+    <section id="sec-addUser" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-user-plus"></i> Add New User</h2></div>
+      <div class="form-card">
+        <form onsubmit="addUser(event)">
+          <div class="fg2">
+            <div class="fg"><label>Full Name</label><div class="iw"><i class="fas fa-user"></i><input type="text" id="nu-name" placeholder="Full name" required/></div></div>
+            <div class="fg"><label>Username</label><div class="iw"><i class="fas fa-at"></i><input type="text" id="nu-user" placeholder="Unique username" required/></div></div>
+            <div class="fg"><label>Password</label><div class="iw"><i class="fas fa-lock"></i><input type="password" id="nu-pass" placeholder="Set password" required/></div></div>
+            <div class="fg"><label>Role</label><div class="iw"><i class="fas fa-id-badge"></i><select id="nu-role" required><option value="">Select Role</option><option>Admin</option><option>Librarian</option><option>Faculty</option><option>Student</option></select></div></div>
+            <div class="fg"><label>Email</label><div class="iw"><i class="fas fa-envelope"></i><input type="email" id="nu-email" placeholder="Email address" required/></div></div>
+            <div class="fg"><label>Phone</label><div class="iw"><i class="fas fa-phone"></i><input type="text" id="nu-phone" placeholder="Phone number"/></div></div>
+            <div class="fg"><label>Department</label><div class="iw"><i class="fas fa-building"></i><select id="nu-dept"><option value="">Select Dept</option><option>CSE</option><option>ECE</option><option>EEE</option><option>ME</option><option>CE</option><option>IT</option><option>MBA</option><option>MCA</option></select></div></div>
+            <div class="fg"><label>ID Number</label><div class="iw"><i class="fas fa-id-card"></i><input type="text" id="nu-idno" placeholder="Enrollment/Employee ID"/></div></div>
+          </div>
+          <div class="fa2">
+            <button type="reset" class="btn-o">Reset</button>
+            <button type="submit" class="btn-p"><i class="fas fa-user-plus"></i> Create User</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ASSIGN ROLES -->
+    <section id="sec-assignRoles" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-id-badge"></i> Assign Roles</h2></div>
+      <div class="card">
+        <div class="ch"><div class="search-row"><div class="iw"><i class="fas fa-search"></i><input type="text" placeholder="Search user by name or ID..." id="roleSearch" oninput="filterRoleTable()"/></div></div></div>
+        <table class="tbl">
+          <thead><tr><th>ID</th><th>Name</th><th>Current Role</th><th>New Role</th><th>Action</th></tr></thead>
+          <tbody id="roleTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ALL RECORDS -->
+    <section id="sec-allRecords" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-database"></i> All Library Records</h2></div>
+      <div class="mini-stats">
+        <div class="ms blue"><i class="fas fa-book"></i><b id="rs-books">0</b><span>Total Books</span></div>
+        <div class="ms green"><i class="fas fa-undo"></i><b id="rs-issued">0</b><span>Active Issues</span></div>
+        <div class="ms red"><i class="fas fa-clock"></i><b id="rs-over">0</b><span>Overdue</span></div>
+        <div class="ms orange"><i class="fas fa-rupee-sign"></i><b id="rs-fine">₹0</b><span>Total Fines</span></div>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>All Transactions</h3>
+          <div class="search-row">
+            <select class="fsel" id="recFilter" onchange="filterRecords()"><option value="">All Types</option><option>Issue</option><option>Return</option><option>Fine</option></select>
+          </div>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>ID</th><th>Student/Faculty</th><th>Book</th><th>Type</th><th>Date</th><th>Due Date</th><th>Fine</th><th>Status</th></tr></thead>
+          <tbody id="allRecordsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ALL BOOKS -->
+    <section id="sec-allBooks" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-book"></i> Books Catalog</h2></div>
+      <div class="card">
+        <div class="ch">
+          <div class="search-row">
+            <div class="iw"><i class="fas fa-search"></i><input type="text" placeholder="Search books..." id="bookSrch" oninput="filterBooks()"/></div>
+            <select class="fsel" id="deptFilter" onchange="filterBooks()"><option value="">All Depts</option><option>CSE</option><option>ECE</option><option>EEE</option><option>ME</option><option>CE</option><option>IT</option><option>MBA</option></select>
+          </div>
+        </div>
+        <table class="tbl">
+          <thead><tr><th>Book ID</th><th>Title</th><th>Author</th><th>Dept</th><th>Total</th><th>Available</th><th>Status</th></tr></thead>
+          <tbody id="allBooksTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TRANSACTIONS -->
+    <section id="sec-transactions" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-exchange-alt"></i> Transactions</h2></div>
+      <div class="card">
+        <table class="tbl">
+          <thead><tr><th>Txn ID</th><th>Member</th><th>Role</th><th>Book</th><th>Issue Date</th><th>Due</th><th>Return Date</th><th>Fine</th><th>Status</th></tr></thead>
+          <tbody id="txnTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="sec-reports" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-chart-bar"></i> Reports</h2></div>
+      <div class="report-grid">
+        <div class="rep-card blue"><i class="fas fa-users"></i><h3>Users Report</h3><p>All registered users by role and department</p><button class="btn-o" onclick="dlReport('users')"><i class="fas fa-download"></i> Download CSV</button></div>
+        <div class="rep-card green"><i class="fas fa-book"></i><h3>Books Report</h3><p>Complete book catalog with availability</p><button class="btn-o" onclick="dlReport('books')"><i class="fas fa-download"></i> Download CSV</button></div>
+        <div class="rep-card orange"><i class="fas fa-hand-holding-heart"></i><h3>Issue Report</h3><p>All issued books and borrowing history</p><button class="btn-o" onclick="dlReport('issues')"><i class="fas fa-download"></i> Download CSV</button></div>
+        <div class="rep-card red"><i class="fas fa-exclamation-triangle"></i><h3>Overdue Report</h3><p>Books not returned by due date</p><button class="btn-o" onclick="dlReport('overdue')"><i class="fas fa-download"></i> Download CSV</button></div>
+        <div class="rep-card purple"><i class="fas fa-rupee-sign"></i><h3>Fine Report</h3><p>Fine collection and pending amounts</p><button class="btn-o" onclick="dlReport('fines')"><i class="fas fa-download"></i> Download CSV</button></div>
+        <div class="rep-card teal"><i class="fas fa-calendar-alt"></i><h3>Monthly Report</h3><p>Monthly activity summary</p><button class="btn-o" onclick="dlReport('monthly')"><i class="fas fa-download"></i> Download CSV</button></div>
+      </div>
+    </section>
+
+    <!-- BACKUP -->
+    <section id="sec-backup" class="sec">
+      <div class="page-hd"><h2><i class="fas fa-database"></i> Backup & Restore</h2></div>
+      <div class="backup-grid">
+        <div class="bk-card">
+          <div class="bk-icon blue"><i class="fas fa-cloud-upload-alt"></i></div>
+          <h3>Backup Database</h3>
+          <p>Create a full backup of all library data including books, users, and transactions.</p>
+          <div class="bk-info"><i class="fas fa-clock"></i> Last backup: Today, 06:00 AM</div>
+          <button class="btn-p" onclick="doBackup()"><i class="fas fa-save"></i> Create Backup</button>
+        </div>
+        <div class="bk-card">
+          <div class="bk-icon green"><i class="fas fa-cloud-download-alt"></i></div>
+          <h3>Restore Database</h3>
+          <p>Restore library data from a previous backup file. This will overwrite current data.</p>
+          <div class="file-up" onclick="document.getElementById('restoreFile').click()">
+            <i class="fas fa-folder-open"></i> Click to select backup file
+            <input type="file" id="restoreFile" style="display:none" onchange="doRestore(this)"/>
+          </div>
+          <button class="btn-success" onclick="document.getElementById('restoreFile').click()"><i class="fas fa-undo"></i> Restore</button>
+        </div>
+        <div class="bk-card">
+          <div class="bk-icon orange"><i class="fas fa-history"></i></div>
+          <h3>Backup History</h3>
+          <p>Previous backups are listed below. Download any to restore.</p>
+          <div class="bk-history">
+            <div class="bkh-item"><i class="fas fa-file-archive"></i><span>backup_16mar2026.zip</span><button onclick="showToast('Downloaded!','success')"><i class="fas fa-download"></i></button></div>
+            <div class="bkh-item"><i class="fas fa-file-archive"></i><span>backup_15mar2026.zip</span><button onclick="showToast('Downloaded!','success')"><i class="fas fa-download"></i></button></div>
+            <div class="bkh-item"><i class="fas fa-file-archive"></i><span>backup_14mar2026.zip</span><button onclick="showToast('Downloaded!','success')"><i class="fas fa-download"></i></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end content -->
+</div><!-- end main -->
+
+<!-- Edit User Modal -->
+<div class="modal" id="editUserModal">
+  <div class="modal-box">
+    <div class="mb-head"><h3>Edit User</h3><button onclick="closeModal('editUserModal')"><i class="fas fa-times"></i></button></div>
+    <div class="fg"><label>Full Name</label><div class="iw"><i class="fas fa-user"></i><input type="text" id="eu-name"/></div></div>
+    <div class="fg"><label>Role</label><div class="iw"><i class="fas fa-id-badge"></i><select id="eu-role"><option>Admin</option><option>Librarian</option><option>Faculty</option><option>Student</option></select></div></div>
+    <div class="fg"><label>Status</label><div class="iw"><i class="fas fa-toggle-on"></i><select id="eu-status"><option>Active</option><option>Inactive</option></select></div></div>
+    <div class="fa2"><button class="btn-o" onclick="closeModal('editUserModal')">Cancel</button><button class="btn-p" onclick="saveUserEdit()">Save Changes</button></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+<script>initAdmin();</script>
+</body>
+</html>
